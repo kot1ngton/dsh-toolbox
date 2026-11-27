@@ -1,0 +1,23 @@
+# Local drafts and personal overrides — never published
+drafts/
+*.local.*
+AGENTS.local.md
+
+# Python / Node artifacts
+__pycache__/
+*.pyc
+node_modules/
+
+# Test scratch space and archives
+tests/tmp/
+*.zip
+*.tgz
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE
+.vscode/
+.idea/
