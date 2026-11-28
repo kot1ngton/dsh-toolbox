@@ -7,7 +7,9 @@ Repository releases are tagged independently from the `metadata.version` of each
 
 ## [Unreleased]
 
-No unreleased changes.
+### Changed
+
+- `release.ps1`: the repository tag version is independent from skill versions — it must only be greater than the latest existing tag; skill bumps use optional `-Skill`/`-SkillVersion` and are checked against the skill's current version.
 
 ## [0.1.1] - 2026-11-28
 

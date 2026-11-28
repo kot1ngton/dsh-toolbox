@@ -18,7 +18,7 @@ scripts/verify-skills.ps1   hash-compare installed copies with the repo
 scripts/sanitize.ps1        scan tracked files for leaks before publishing
 scripts/check-encodings.ps1 fails on non-ASCII bytes in .ps1 files
 scripts/check-syntax.ps1    parses every .ps1 and fails on syntax errors
-scripts/release.ps1         version bump, checks, commit, tag (no push)
+scripts/release.ps1         repo release: tag guard, optional skill bump, checks, commit, tag
 tests/baseline/             smoke tests and their results
 tests/selftest/             deterministic checker self-test (synthetic vault)
 docs/releases/              release notes per repository tag
@@ -30,7 +30,7 @@ docs/releases/              release notes per repository tag
 2. **Two copies, one source.** The repository is the source of truth. The working copy lives in `~/.dsh/skills/<name>` and is produced by `scripts/install-skills.ps1`. Never edit the installed copy directly; after editing the repo run install + `scripts/verify-skills.ps1`.
 3. **Test before shipping.** Any change to a `SKILL.md` requires a baseline smoke test: a subagent without the skill does the task, the failure is recorded, then the same task is run with the skill. Results go to `tests/baseline/RESULTS.md`.
 4. **Size budget.** A `SKILL.md` stays under ~200 lines; heavier material goes to `references/`.
-5. **Versions.** SemVer: patch = wording/false-positive fixes, minor = new checks or changed procedure, major = changed trigger/contract. Skills version independently: bump `metadata.version` only in the skills that changed (`release.ps1 <ver> -Skill <name>`), and add the matching `CHANGELOG.md` entry. The git tag covers the whole repository.
+5. **Versions.** SemVer: patch = wording/false-positive fixes, minor = new checks or changed procedure, major = changed trigger/contract. Repository releases and skill versions are independent: `release.ps1 <repo-version>` tags the repository (the version must be greater than the latest tag), while an optional `-Skill <name> -SkillVersion <x.y.z>` bumps one skill (the version must increase for that skill). Add the matching `CHANGELOG.md` entry either way.
 6. **Changelog.** Keep a Changelog format. Every user-visible change gets an entry under Added / Changed / Fixed / Removed.
 7. **Commits.** Conventional-ish: `feat:`, `fix:`, `docs:`, `chore:`. One reason per commit.
 8. **Publishing is explicit.** Never `git push`, create tags, or create releases without an explicit instruction from the repository owner in the current conversation. The token in the credential manager is not permission.
@@ -46,7 +46,8 @@ docs/releases/              release notes per repository tag
 .\scripts\check-encodings.ps1     # .ps1 must stay ASCII (PowerShell 5.1 trap)
 .\scripts\check-syntax.ps1        # every .ps1 must parse (catches interpolation bugs)
 .\tests\selftest\run.ps1          # synthetic vault; asserts checker findings
-.\scripts\release.ps1 <version> vault-librarian   # bump one skill to <version>, checks, commit, tag (no push)
+.\scripts\release.ps1 0.1.2                                  # repo release: checks, commit, tag (no push)
+.\scripts\release.ps1 0.1.2 -Skill vault-librarian -SkillVersion 0.2.3   # repo release + one skill bump
 ```
 
 ## Commit identity
