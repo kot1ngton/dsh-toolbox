@@ -105,7 +105,7 @@ foreach ($n in $notes) {
         $path = $t.TrimEnd('\', '/')
         $leaf = ($path -split '[/\\]')[-1]
         if (-not $byName.ContainsKey($leaf)) { $broken += "$rel -> [[$t]]"; continue }
-        if ($t -match '[/\\]') { $linkWarn += "$rel -> [[$t]] (path link; breaks on folder rename)" }
+        if ($path -match '[/\\]') { $linkWarn += "$rel -> [[$t]] (path link; breaks on folder rename)" }
         $resolved = $byName[$leaf][0].FullName.Substring($Vault.Length).TrimStart('\')
         $outgoing[$rel] += $resolved
         if (-not $incoming.ContainsKey($leaf)) { $incoming[$leaf] = @() }

@@ -3,7 +3,7 @@ name: vault-librarian
 description: Use when maintaining an Obsidian vault as a knowledge base — creating, renaming, linking, indexing, or auditing notes, or when notes must follow a frontmatter/link/index convention. Not for Obsidian syntax questions (use obsidian-markdown) and not for editing a single note's prose.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Vault librarian

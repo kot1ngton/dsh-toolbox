@@ -7,7 +7,9 @@ Repository releases are tagged independently from the `metadata.version` of each
 
 ## [Unreleased]
 
-No unreleased changes.
+### Fixed
+
+- `vault-librarian` 0.2.2: the path-link warning no longer fires for table links with an escaped alias pipe (`[[Note\|alias]]`).
 
 ## [0.1.0] - 2026-11-27
 
